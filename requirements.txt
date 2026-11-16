@@ -1,0 +1,18 @@
+# glass.ext.extend runtime dependencies (pinned to the versions the paper's results used)
+numpy==2.2.4
+scipy==1.15.2
+healpy==1.20.1
+camb==1.5.9
+classy==3.3.4.0
+matplotlib==3.10.1
+h5py==3.15.1
+pyyaml==6.0.2
+glass==2026.4
+glass.ext.camb==2023.6
+glass.ext.pkdgrav==0.4
+cosmology.compat.camb==0.2.0
+transformcl==2026.1
+gaussiancl==2023.1.post0
+
+# dev
+pytest

@@ -1,44 +1,27 @@
 
-**************************
-*GLASS* Extension Template
-**************************
+****************
+glass.ext.extend
+****************
 
-This is a template for `GLASS`__ extensions.  You can generate a new GitHub
-project for your extension from the `repository`__.
+This is a `GLASS`__ extension that extends an N-body lightcone simulation to
+higher redshift.  New matter shells are drawn beyond the last simulated shell,
+conditional on the shells before them, so that structure stays correlated
+across the boundary.  With the shells extended to the last scattering surface,
+the extension makes a full-sky CMB lensing convergence map.
 
-A real extension would have some introductory text here.  It would probably
-also use its own logo in the corner of the page.
+The method is described in *Conditional random field sampling for
+high-redshift extensions of lightcone simulations with application to CMB
+lensing* (Fusari, Jeffrey & Joachimi, in prep).
 
 __ https://glass.readthedocs.io
-__ https://github.com/glass-dev/glass.ext.template
 
 
 =================
 Table of Contents
 =================
 
-.. note::
-
-   There is an external link to the main *GLASS* documentation in the Table of
-   Contents.  This is done for convenience in case someone finds the extension
-   documentation but does not know what *GLASS* is.
-
 .. toctree::
    :maxdepth: 2
 
    GLASS documentation <https://glass.readthedocs.io>
-   example
-
-
-==================
-Indices and tables
-==================
-
-.. note::
-
-   An extension might not need this section in their documentation,
-   particularly if it contains just a single page.
-
-* :ref:`genindex`
-* :ref:`modindex`
-* :ref:`search`
+   usage

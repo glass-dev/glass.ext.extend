@@ -1,52 +1,69 @@
-# Update AT LEAST the commented fields, then remove the comments.
-# This is just ONE EXAMPLE of a working config, the options are endless.
-# Even a plain old setup.py will work fine if used correctly.
-
-[build-system]                              # build system: template default
-requires = ["hatchling", "hatch-vcs"]       # is the modern backend "hatch"
-build-backend = "hatchling.build"           # with versions coming from git
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
 
 [project]
-name = "glass.ext.helloworld"               # change to glass.ext.<yourname>
-description = "GLASS extension template"    # change to your description
+name = "glass.ext.extend"
+description = "GLASS extension for continuing lightcone simulations to higher redshift"
 readme = "README.md"
-requires-python = ">=3.6"                   # update according to end-of-life
-license = "MIT"                             # update if necessary
-authors = [                                 # update with your author list
-    { name = "Author Name", email = "author@example.com" },
+requires-python = ">=3.11"
+license.text = "MIT License"
+authors = [
+    { name = "Lorenzo Fusari" },
 ]
-classifiers = [                             # update if necessary
+keywords = ["cosmology", "CMB lensing", "lightcone", "simulations", "lognormal"]
+classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Astronomy",
 ]
-dependencies = [                            # add your dependencies here
-    "glass>=2023.6.dev0",                   # update to required glass version
+# Pinned exactly to the tested stack: with these versions a map is reproducible
+# bit for bit from its seed.
+dependencies = [
+    "numpy==2.2.4",
+    "scipy==1.15.2",
+    "healpy==1.20.1",
+    "camb==1.5.9",
+    "classy==3.3.4.0",
+    "matplotlib==3.10.1",
+    "h5py==3.15.1",
+    "pyyaml==6.0.2",
+    "glass==2026.4",
+    "glass.ext.camb==2023.6",
+    "glass.ext.pkdgrav==0.4",
+    "cosmology.compat.camb==0.2.0",
+    "transformcl==2026.1",
+    "gaussiancl==2023.1.post0",
 ]
 dynamic = ["version"]
 
-[project.optional-dependencies]             # set up optional dependencies
-test = [                                    # e.g. for testing or docs
+[project.optional-dependencies]
+test = [
     "pytest",
 ]
-docs = [
-    "sphinx",
-    "sphinxcontrib-katex",
-    "numpydoc",
-    "furo",
-]
 
-[project.urls]                              # update these to your URLs
-Homepage = "https://github.com/glass-dev/glass.ext.template"
-Documentation = "https://glass.readthedocs.io/projects/extension/"
-Issues = "https://github.com/glass-dev/glass.ext.template/issues"
+[dependency-groups]
+dev = ["pytest", "pytest-cov"]
 
-[tool.hatch.version]
-source = "vcs"
+[project.scripts]
+glass-extend = "glass.ext.extend.cli:main"
+glass-extend-produce = "glass.ext.extend.cli:produce_passthrough"
+glass-extend-validate = "glass.ext.extend.cli:validate_passthrough"
+glass-extend-pilotfig = "glass.ext.extend.pilotfig:main"
 
-[tool.hatch.build.targets.sdist]
-strict-naming = false
+[project.urls]
+Homepage = "https://github.com/glass-dev/glass.ext.extend"
+Issues = "https://github.com/glass-dev/glass.ext.extend/issues"
 
-[tool.hatch.build.targets.wheel]
-strict-naming = false
-packages = ["glass"]
+[tool.hatch]
+version.source = "vcs"
+version.raw-options = { search_parent_directories = true, fallback_version = "0.0.0" }
+build.targets.sdist.strict-naming = false
+build.targets.wheel.strict-naming = false
+build.targets.wheel.packages = ["glass"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
