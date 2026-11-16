@@ -60,8 +60,6 @@ Issues = "https://github.com/glass-dev/glass.ext.extend/issues"
 [tool.hatch]
 version.source = "vcs"
 version.raw-options = { search_parent_directories = true, fallback_version = "0.0.0" }
-build.targets.sdist.strict-naming = false
-build.targets.wheel.strict-naming = false
 build.targets.wheel.packages = ["glass"]
 
 [tool.pytest.ini_options]
