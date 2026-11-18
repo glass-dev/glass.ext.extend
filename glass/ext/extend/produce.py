@@ -70,8 +70,8 @@ parser.add_argument('--save-shells', action='store_true',
                          '(<out>/lognorm_delta_z*.fits). ~2.5 GB at Nside 512 with '
                          '100 shells. The kappa map is the same with or without it.')
 parser.add_argument('--serial', type=int, default=None,
-                    help='Serial number from mapping CSV (auto-set from SLURM_ARRAY_TASK_ID if not given). '
-                         'Serials 1-192 are trial runs; production range: 193-791.')
+                    help='Gower Street at NERSC only: serial number in the suite\'s mapping CSV '
+                         '(auto-set from SLURM_ARRAY_TASK_ID if not given). Elsewhere use --sim-dir.')
 parser.add_argument('--out', type=str, default=None,
                     help='Output directory (default: auto-derived production_runs/grid_... name)')
 parser.add_argument('--tag', type=str, default='',
