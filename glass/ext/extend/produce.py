@@ -42,11 +42,12 @@ parser.add_argument('--ladder-pixwin', action=argparse.BooleanOptionalAction, de
                          'the lognormal solve (glass discretized_cls convention): ladder '
                          'shells then mimic pixelised data like the base N-body shells. '
                          'On by default; --no-ladder-pixwin switches it off.')
-parser.add_argument('--ladder-window-points', type=int, default=0,
-                    help='Largest number of redshift points in a ladder shell window. '
-                         '0 (default) keeps the GLASS sampling dz = 0.001, which gives the top '
-                         'shell (z 235 to 1100) about 865,000 points and a b(k,z) table of that '
-                         'size. A tophat window is the same function at any sampling.')
+parser.add_argument('--ladder-window-points', type=int, default=1001,
+                    help='Largest number of redshift points in a generated shell window '
+                         '(default 1001, as in the paper). 0 keeps the GLASS sampling '
+                         'dz = 0.001; the last shell reaches z = 1100 and then has several '
+                         'hundred thousand points, which makes the CAMB step slow and heavy '
+                         'in memory. A tophat window is the same function at any sampling.')
 parser.add_argument('--matter-cls-biaskz', action=argparse.BooleanOptionalAction, default=None,
                     help='Total-matter shell spectra (the default): pass a 2D bias table '
                          'b(k,z)=sqrt(P_tot/P_cdm) to every SplinedSourceWindow, so '

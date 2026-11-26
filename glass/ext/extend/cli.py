@@ -47,6 +47,9 @@ def build_parser():
                    help="theory spectra used by the ladder recipe (default nonlinear)")
     p.add_argument("--ladder-pixwin", action=argparse.BooleanOptionalAction, default=True,
                    help="imprint the pixel window on the ladder recipe (on by default)")
+    p.add_argument("--ladder-window-points", type=int, default=1001,
+                   help="largest number of redshift points per generated shell window "
+                        "(default 1001; 0 keeps the GLASS sampling, much slower)")
     p.add_argument("--matter-cls", default="biaskz", choices=list(MATTER_CLS_FLAGS),
                    help="shell spectra: biaskz = total matter via a CAMB b(k,z) table, the "
                         "form of glass.ext.camb pull request 23 (default); total = total "
@@ -114,6 +117,7 @@ def build_plan(args):
         # records the full recipe
         cmd += ["--ladder-theory", args.ladder_theory,
                 "--ladder-pixwin" if args.ladder_pixwin else "--no-ladder-pixwin",
+                "--ladder-window-points", str(args.ladder_window_points),
                 *MATTER_CLS_FLAGS[args.matter_cls],
                 "--autocal" if args.autocal else "--no-autocal"]
         if args.tag:

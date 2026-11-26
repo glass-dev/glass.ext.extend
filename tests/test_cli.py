@@ -35,10 +35,12 @@ class TestPlan:
         for flag in ['--ladder-pixwin', '--matter-cls-biaskz', '--no-matter-cls-total',
                      '--no-autocal']:
             assert flag in default_cmd
+        assert default_cmd[default_cmd.index('--ladder-window-points') + 1] == '1001'
         args = parse('--sim', 'x', '--ladder-theory', 'linear', '--no-ladder-pixwin',
-                     '--matter-cls', 'cdm', '--autocal')
+                     '--matter-cls', 'cdm', '--autocal', '--ladder-window-points', '0')
         cmd = dict(build_plan(args))['produce']
         assert cmd[cmd.index('--ladder-theory') + 1] == 'linear'
+        assert cmd[cmd.index('--ladder-window-points') + 1] == '0'
         for flag in ['--no-ladder-pixwin', '--no-matter-cls-biaskz', '--no-matter-cls-total',
                      '--autocal']:
             assert flag in cmd
