@@ -16,8 +16,9 @@ Install the package with pip into a new environment:
 
     pip install glass.ext.extend
 
-The dependencies are pinned to the versions the results of the paper were
-produced with, so a map can be reproduced bit for bit from its seed.
+The exact versions the results of the paper were produced with are in
+`requirements.txt`. With those, a map can be reproduced bit for bit from its
+seed.
 
 ## Supported simulations
 

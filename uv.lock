@@ -448,21 +448,21 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "camb", specifier = "==1.5.9" },
-    { name = "classy", specifier = "==3.3.4.0" },
-    { name = "cosmology-compat-camb", specifier = "==0.2.0" },
-    { name = "gaussiancl", specifier = "==2023.1.post0" },
-    { name = "glass", specifier = "==2026.4" },
-    { name = "glass-ext-camb", specifier = "==2023.6" },
-    { name = "glass-ext-pkdgrav", specifier = "==0.4" },
-    { name = "h5py", specifier = "==3.15.1" },
-    { name = "healpy", specifier = "==1.20.1" },
-    { name = "matplotlib", specifier = "==3.10.1" },
-    { name = "numpy", specifier = "==2.2.4" },
+    { name = "camb", specifier = ">=1.5.9,<2" },
+    { name = "classy", specifier = ">=3.3.4.0" },
+    { name = "cosmology-compat-camb", specifier = ">=0.2.0" },
+    { name = "gaussiancl", specifier = ">=2023.1.post0" },
+    { name = "glass", specifier = ">=2026.4" },
+    { name = "glass-ext-camb", specifier = ">=2023.6" },
+    { name = "glass-ext-pkdgrav", specifier = ">=0.4" },
+    { name = "h5py", specifier = ">=3.15.1" },
+    { name = "healpy", specifier = ">=1.20.1" },
+    { name = "matplotlib", specifier = ">=3.10.1" },
+    { name = "numpy", specifier = ">=2.2.4" },
     { name = "pytest", marker = "extra == 'test'" },
-    { name = "pyyaml", specifier = "==6.0.2" },
-    { name = "scipy", specifier = "==1.15.2" },
-    { name = "transformcl", specifier = "==2026.1" },
+    { name = "pyyaml", specifier = ">=6.0.2" },
+    { name = "scipy", specifier = ">=1.15.2" },
+    { name = "transformcl", specifier = ">=2026.1" },
 ]
 provides-extras = ["test"]
 
